@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Vista | Premium Wallpapers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(26, 37, 47, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 37, 47, 0.8), rgba(26, 37, 47, 0.9)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #bdc3c7;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-card h3 {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Wallpapers Grid */
+        .wallpapers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .wallpaper-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .wallpaper-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .wallpaper-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wallpaper-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .wallpaper-card:hover .wallpaper-overlay {
+            transform: translateY(0);
+        }
+
+        .wallpaper-overlay h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .wallpaper-overlay p {
+            color: #bdc3c7;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-column p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--secondary);
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .categories, .wallpapers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                background-color: var(--primary);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .categories, .wallpapers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Visual<span>Vista</span></a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#wallpapers">Wallpapers</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Stunning Wallpapers for Every Device</h1>
+                <p>Explore our curated collection of high-quality wallpapers. From breathtaking landscapes to abstract designs, find the perfect background for your desktop, tablet, or phone.</p>
+                <a href="#wallpapers" class="btn">Browse Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Nature">
+                    <h3>Nature</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Mountains">
+                    <h3>Mountains</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e" alt="Forest">
+                    <h3>Forest</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Space">
+                    <h3>Space</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1518834103327-d2600d9f1c73" alt="Abstract">
+                    <h3>Abstract</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Cityscapes">
+                    <h3>Cityscapes</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallpapers Grid -->
+    <section id="wallpapers">
+        <div class="container">
+            <h2 class="section-title">Featured Wallpapers</h2>
+            <div class="wallpapers-grid">
+                <!-- Wallpaper 1 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b" alt="Mountain Landscape">
+                    <div class="wallpaper-overlay">
+                        <h4>Mountain Majesty</h4>
+                        <p>3840 × 2160 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 2 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d" alt="Forest Path">
+                    <div class="wallpaper-overlay">
+                        <h4>Enchanted Forest</h4>
+                        <p>4096 × 2160 • Forest</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 3 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05" alt="Misty Mountains">
+                    <div class="wallpaper-overlay">
+                        <h4>Misty Peaks</h4>
+                        <p>5120 × 2880 • Mountains</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 4 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07" alt="Coastal Scene">
+                    <div class="wallpaper-overlay">
+                        <h4>Coastal Serenity</h4>
+                        <p>3840 × 2160 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 5 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000" alt="Lake Reflection">
+                    <div class="wallpaper-overlay">
+                        <h4>Mirror Lake</h4>
+                        <p>4096 × 2304 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 6 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Northern Lights">
+                    <div class="wallpaper-overlay">
+                        <h4>Aurora Dreams</h4>
+                        <p>5120 × 2880 • Space</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 7 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1518834103327-d2600d9f1c73" alt="Abstract Waves">
+                    <div class="wallpaper-overlay">
+                        <h4>Abstract Waves</h4>
+                        <p>3840 × 2160 • Abstract</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 8 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1" alt="Beach Sunset">
+                    <div class="wallpaper-overlay">
+                        <h4>Golden Sunset</h4>
+                        <p>4096 × 2304 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Visual Vista</h3>
+                    <p>Your source for beautiful, high-quality wallpapers for all devices. Curated with attention to detail and aesthetic appeal.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#wallpapers">Wallpapers</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Nature</a></li>
+                        <li><a href="#">Mountains</a></li>
+                        <li><a href="#">Forest</a></li>
+                        <li><a href="#">Space</a></li>
+                        <li><a href="#">Abstract</a></li>
+                        <li><a href="#">Cityscapes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column" id="about">
+                    <h3>About Us</h3>
+                    <p>We are a team of designers and photographers passionate about delivering stunning visuals for your digital devices. All wallpapers are free to download for personal use.</p>
+                </div>
+            </<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Vista | Premium Wallpapers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(26, 37, 47, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 37, 47, 0.8), rgba(26, 37, 47, 0.9)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #bdc3c7;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-card h3 {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Wallpapers Grid */
+        .wallpapers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .wallpaper-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .wallpaper-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .wallpaper-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wallpaper-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .wallpaper-card:hover .wallpaper-overlay {
+            transform: translateY(0);
+        }
+
+        .wallpaper-overlay h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .wallpaper-overlay p {
+            color: #bdc3c7;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-column p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--secondary);
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .categories, .wallpapers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                background-color: var(--primary);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .categories, .wallpapers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Visual<span>Vista</span></a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#wallpapers">Wallpapers</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Stunning Wallpapers for Every Device</h1>
+                <p>Explore our curated collection of high-quality wallpapers. From breathtaking landscapes to abstract designs, find the perfect background for your desktop, tablet, or phone.</p>
+                <a href="#wallpapers" class="btn">Browse Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Nature">
+                    <h3>Nature</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Mountains">
+                    <h3>Mountains</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e" alt="Forest">
+                    <h3>Forest</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Space">
+                    <h3>Space</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1518834103327-d2600d9f1c73" alt="Abstract">
+                    <h3>Abstract</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Cityscapes">
+                    <h3>Cityscapes</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallpapers Grid -->
+    <section id="wallpapers">
+        <div class="container">
+            <h2 class="section-title">Featured Wallpapers</h2>
+            <div class="wallpapers-grid">
+                <!-- Wallpaper 1 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b" alt="Mountain Landscape">
+                    <div class="wallpaper-overlay">
+                        <h4>Mountain Majesty</h4>
+                        <p>3840 × 2160 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 2 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d" alt="Forest Path">
+                    <div class="wallpaper-overlay">
+                        <h4>Enchanted Forest</h4>
+                        <p>4096 × 2160 • Forest</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 3 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05" alt="Misty Mountains">
+                    <div class="wallpaper-overlay">
+                        <h4>Misty Peaks</h4>
+                        <p>5120 × 2880 • Mountains</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 4 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07" alt="Coastal Scene">
+                    <div class="wallpaper-overlay">
+                        <h4>Coastal Serenity</h4>
+                        <p>3840 × 2160 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 5 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000" alt="Lake Reflection">
+                    <div class="wallpaper-overlay">
+                        <h4>Mirror Lake</h4>
+                        <p>4096 × 2304 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 6 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Northern Lights">
+                    <div class="wallpaper-overlay">
+                        <h4>Aurora Dreams</h4>
+                        <p>5120 × 2880 • Space</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 7 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1518834103327-d2600d9f1c73" alt="Abstract Waves">
+                    <div class="wallpaper-overlay">
+                        <h4>Abstract Waves</h4>
+                        <p>3840 × 2160 • Abstract</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <!-- Wallpaper 8 -->
+                <div class="wallpaper-card">
+                    <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1" alt="Beach Sunset">
+                    <div class="wallpaper-overlay">
+                        <h4>Golden Sunset</h4>
+                        <p>4096 × 2304 • Nature</p>
+                        <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Visual Vista</h3>
+                    <p>Your source for beautiful, high-quality wallpapers for all devices. Curated with attention to detail and aesthetic appeal.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#wallpapers">Wallpapers</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Nature</a></li>
+                        <li><a href="#">Mountains</a></li>
+                        <li><a href="#">Forest</a></li>
+                        <li><a href="#">Space</a></li>
+                        <li><a href="#">Abstract</a></li>
+                        <li><a href="#">Cityscapes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column" id="about">
+                    <h3>About Us</h3>
+                    <p>We are a team of designers and photographers passionate about delivering stunning visuals for your digital devices. All wallpapers are free to download for personal use.</p>
+                </div>
+            </    <h1
